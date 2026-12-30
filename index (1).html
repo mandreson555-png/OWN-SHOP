@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="ht" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OWN SHOP | Mòd Streetwear & Minimalis</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Space Grotesk & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Space Grotesk', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        lime: {
+                            electric: '#B8F23B',
+                            bright: '#C4FF3E',
+                            dark: '#8ED100',
+                        },
+                        brand: {
+                            black: '#0D0D0D',
+                            charcoal: '#1A1A1A',
+                            espresso: '#181412',
+                            grey: '#ECECE9',
+                            offwhite: '#F4F4F2',
+                        }
+                    },
+                    animation: {
+                        'spin-slow': 'spin 18s linear infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F4F4F2;
+            color: #0D0D0D;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F4F4F2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0D0D0D;
+        }
+        .hero-bg-text {
+            font-size: clamp(6rem, 15vw, 15rem);
+            line-height: 0.85;
+            letter-spacing: -0.05em;
+        }
+        .toast-enter {
+            transform: translate(-50%, 120%);
+            opacity: 0;
+        }
+        .toast-active {
+            transform: translate(-50%, 0);
+            opacity: 1;
+        }
+        .dropzone-active {
+            border-color: #B8F23B !important;
+            background-color: rgba(184, 242, 59, 0.12) !important;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-lime-electric selection:text-brand-black">
+
+    <!-- 1. Top Announcement Bar -->
+    <div class="bg-brand-black text-white text-[10px] sm:text-xs font-medium tracking-[0.15em] uppercase py-2.5 px-4 text-center">
+        LIVREZON GRATIS SOU KÒMAND PI PLIS $100 · TELECHAJE APP LA · SWIV KÒMAND OU
+    </div>
+
+    <!-- 2. Sticky Navigation Header -->
+    <header class="sticky top-0 z-40 bg-brand-offwhite/95 backdrop-blur-md border-b border-black/10">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between gap-4">
+            <!-- Left Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-6 text-xs font-semibold tracking-widest uppercase">
+                <a href="#pwodwi" onclick="filterProducts('GASON')" class="hover:text-lime-dark transition-colors">GASON</a>
+                <a href="#pwodwi" onclick="filterProducts('FANM')" class="hover:text-lime-dark transition-colors">FANM</a>
+                <a href="#lookbook" class="hover:text-lime-dark transition-colors">MAK</a>
+                <a href="#pwodwi" onclick="filterProducts('TOUT')" class="hover:text-lime-dark transition-colors">SÒL</a>
+                <a href="#kontak" class="hover:text-lime-dark transition-colors">KONTAK</a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="lg:hidden p-2 -ml-2" aria-label="Ouvri meni">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+
+            <!-- Center Brand Logo -->
+            <a href="#" class="font-display font-extrabold text-xl sm:text-2xl lg:text-3xl tracking-tighter uppercase whitespace-nowrap">
+                OWN SHOP
+            </a>
+
+            <!-- Right Actions -->
+            <div class="flex items-center gap-2 sm:gap-4">
+                <button onclick="openAdminModal('products')" class="relative inline-flex items-center gap-1.5 border border-black/20 hover:border-brand-black hover:bg-brand-black hover:text-white text-[11px] font-bold tracking-wider uppercase px-3 py-2 rounded-sm transition-colors">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="square" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+                    </svg>
+                    <span class="hidden sm:inline">ADMIN</span>
+                    <span id="admin-unread-badge" class="hidden absolute -top-2 -right-2 min-w-[18px] h-[18px] px-1 bg-lime-electric text-brand-black text-[10px] font-extrabold rounded-full flex items-center justify-center border border-black">0</span>
+                </button>
+
+                <button onclick="showWishlistCount()" class="p-1.5 relative hover:text-lime-dark transition-colors" aria-label="Favori">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="square" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                    </svg>
+                    <span id="wishlist-dot" class="hidden absolute top-1 right-1 w-2 h-2 bg-lime-dark rounded-full"></span>
+                </button>
+
+                <button onclick="toggleCart(true)" class="flex items-center gap-1.5 text-xs font-bold tracking-wider uppercase hover:text-lime-dark transition-colors py-1.5 px-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="square" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                    </svg>
+                    <span class="hidden sm:inline">PANYE</span>
+                    <span>(<span id="cart-count">0</span>)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-black/10 bg-brand-offwhite px-4 py-4 space-y-3 text-xs font-bold tracking-widest uppercase">
+            <a href="#pwodwi" onclick="filterProducts('GASON'); toggleMobileMenu()" class="block py-1.5">GASON</a>
+            <a href="#pwodwi" onclick="filterProducts('FANM'); toggleMobileMenu()" class="block py-1.5">FANM</a>
+            <a href="#lookbook" onclick="toggleMobileMenu()" class="block py-1.5">MAK</a>
+            <a href="#pwodwi" onclick="filterProducts('TOUT'); toggleMobileMenu()" class="block py-1.5">SÒL</a>
+            <a href="#kontak" onclick="toggleMobileMenu()" class="block py-1.5">KONTAK</a>
+            <button onclick="openAdminModal('products'); toggleMobileMenu()" class="block w-full text-left py-1.5 text-lime-dark">TABLO ADMIN (AJOUTE FOTO / MESAJ)</button>
+        </div>
+    </header>
+
+    <!-- 3. Hero Section -->
+    <section class="relative bg-brand-grey overflow-hidden border-b border-black/10">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+                <!-- Left Column -->
+                <div class="lg:col-span-6 relative z-10 space-y-6">
+                    <div class="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] uppercase text-black/70">
+                        <span class="w-6 h-[1.5px] bg-brand-black"></span>
+                        MÒD KI MACHE AVÈK OU
+                    </div>
+                    <h1 class="font-display font-extrabold text-5xl sm:text-6xl xl:text-7xl leading-[0.94] tracking-tight uppercase">
+                        MENM MONN,<br>
+                        <span class="text-lime-dark">LÒT LESPRI.</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-black/75 max-w-md leading-relaxed">
+                        Yon nouvo jenerasyon streetwear ki bati sou kreyativite ak vizyon. Peye fasil ak MonCash, NatCash oswa lè w resevwa l.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#pwodwi" class="inline-flex items-center gap-3 bg-brand-black text-white hover:bg-lime-electric hover:text-brand-black text-xs font-bold tracking-widest uppercase px-7 py-4 transition-all duration-300 rounded-sm">
+                            ACHTE KOUNYE A <span>→</span>
+                        </a>
+                        <a href="#lookbook" class="inline-flex items-center gap-2 border border-brand-black text-brand-black hover:bg-brand-black hover:text-white text-xs font-bold tracking-widest uppercase px-6 py-4 transition-all duration-300 rounded-sm">
+                            GADE NOUVOTE YO
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Editorial Image with Oversized Background Text -->
+                <div class="lg:col-span-6 relative flex items-center justify-center min-h-[400px] sm:min-h-[500px]">
+                    <div class="relative z-10 w-full max-w-[390px] aspect-[3/4] overflow-hidden shadow-2xl border border-black/10 bg-zinc-200 group">
+                        <img id="hero-main-img"
+                             src="_ (5).jpeg" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x800/181412/B8F23B?text=OWN+SHOP';"
+                             alt="OWN SHOP Streetwear Collection" 
+                             class="w-full h-full object-cover object-top grayscale contrast-110 hover:grayscale-0 transition-all duration-700">
+                        <label for="hero-img-input" class="absolute bottom-3 right-3 z-20 cursor-pointer bg-brand-black/85 hover:bg-lime-electric hover:text-brand-black text-white text-[10px] font-bold tracking-widest uppercase px-3 py-2 rounded-sm transition-colors shadow-lg">
+                            Chanje Foto
+                        </label>
+                        <input id="hero-img-input" type="file" accept="image/*" class="hidden">
+                    </div>
+
+                    <!-- Rotating Circular Badge -->
+                    <div class="hidden sm:flex absolute -top-2 right-4 lg:right-0 z-20 w-28 h-28 items-center justify-center">
+                        <svg class="w-full h-full animate-spin-slow" viewBox="0 0 100 100">
+                            <defs>
+                                <path id="circlePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
+                            </defs>
+                            <text class="text-[9.5px] font-bold uppercase tracking-[0.22em] fill-brand-black">
+                                <textPath href="#circlePath">
+                                    • KOLEKSYON NOUVO / 24 • OWN SHOP
+                                </textPath>
+                            </text>
+                        </svg>
+                        <span class="absolute font-display font-bold text-sm tracking-tighter bg-lime-electric w-12 h-12 rounded-full flex items-center justify-center border border-black">
+                            /24
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Drop Countdown Bar -->
+    <section class="bg-brand-espresso text-white py-8 sm:py-10 px-4 sm:px-6 lg:px-10">
+        <div class="max-w-[1440px] mx-auto flex flex-col lg:flex-row items-center justify-between gap-8">
+            <div class="text-center lg:text-left">
+                <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-white/60 mb-1">PWOCHÈN LIVREZON</p>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight uppercase">PI BON JOU AP VINI</h2>
+            </div>
+
+            <div class="flex items-center gap-3 sm:gap-6 font-display">
+                <div class="text-center">
+                    <div id="cd-days" class="text-3xl sm:text-5xl font-bold text-lime-electric tabular-nums leading-none">06</div>
+                    <div class="text-[10px] tracking-[0.2em] uppercase text-white/60 mt-2">JOU</div>
+                </div>
+                <span class="text-2xl sm:text-4xl font-light text-white/30 -mt-5">:</span>
+                <div class="text-center">
+                    <div id="cd-hours" class="text-3xl sm:text-5xl font-bold text-lime-electric tabular-nums leading-none">14</div>
+                    <div class="text-[10px] tracking-[0.2em] uppercase text-white/60 mt-2">LÈ</div>
+                </div>
+                <span class="text-2xl sm:text-4xl font-light text-white/30 -mt-5">:</span>
+                <div class="text-center">
+                    <div id="cd-mins" class="text-3xl sm:text-5xl font-bold text-lime-electric tabular-nums leading-none">27</div>
+                    <div class="text-[10px] tracking-[0.2em] uppercase text-white/60 mt-2">MINIT</div>
+                </div>
+                <span class="text-2xl sm:text-4xl font-light text-white/30 -mt-5">:</span>
+                <div class="text-center">
+                    <div id="cd-secs" class="text-3xl sm:text-5xl font-bold text-lime-electric tabular-nums leading-none">33</div>
+                    <div class="text-[10px] tracking-[0.2em] uppercase text-white/60 mt-2">SEKOND</div>
+                </div>
+            </div>
+
+            <a href="#newsletter" class="inline-flex items-center gap-3 border border-white/40 hover:border-lime-electric hover:text-lime-electric text-xs font-bold tracking-widest uppercase px-6 py-3.5 transition-colors rounded-sm whitespace-nowrap">
+                SOUSKRI POU NOUVÈL <span>→</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- 5. Categories Section (01 GASON & 02 FANM) -->
+    <section class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div onclick="filterProducts('GASON', true)" class="group relative bg-brand-charcoal text-white overflow-hidden cursor-pointer min-h-[290px] sm:min-h-[350px] flex items-end p-8 rounded-sm">
+                <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=900&q=80" 
+                     onerror="this.onerror=null;this.src='https://placehold.co/800x600/1a1a1a/FFFFFF?text=GASON';"
+                     alt="Koleksyon Gason" 
+                     class="absolute inset-0 w-full h-full object-cover object-top opacity-55 group-hover:opacity-75 group-hover:scale-105 transition-all duration-700 grayscale">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+                <span class="absolute top-6 left-8 font-display font-extrabold text-6xl sm:text-7xl text-white/15 leading-none select-none">01</span>
+                <div class="relative z-10 w-full flex items-end justify-between">
+                    <div>
+                        <h3 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight uppercase">GASON</h3>
+                        <p class="text-sm text-white/75 mt-1">Estetik ak detay</p>
+                    </div>
+                    <span class="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase border-b border-lime-electric text-lime-electric pb-1 group-hover:gap-3 transition-all">
+                        GADE PLIS <span>→</span>
+                    </span>
+                </div>
+            </div>
+
+            <div onclick="filterProducts('FANM', true)" class="group relative bg-brand-charcoal text-white overflow-hidden cursor-pointer min-h-[290px] sm:min-h-[350px] flex items-end p-8 rounded-sm">
+                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80" 
+                     onerror="this.onerror=null;this.src='https://placehold.co/800x600/1a1a1a/FFFFFF?text=FANM';"
+                     alt="Koleksyon Fanm" 
+                     class="absolute inset-0 w-full h-full object-cover object-top opacity-55 group-hover:opacity-75 group-hover:scale-105 transition-all duration-700 grayscale">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+                <span class="absolute top-6 left-8 font-display font-extrabold text-6xl sm:text-7xl text-white/15 leading-none select-none">02</span>
+                <div class="relative z-10 w-full flex items-end justify-between">
+                    <div>
+                        <h3 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight uppercase">FANM</h3>
+                        <p class="text-sm text-white/75 mt-1">Style san efò</p>
+                    </div>
+                    <span class="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase border-b border-lime-electric text-lime-electric pb-1 group-hover:gap-3 transition-all">
+                        GADE PLIS <span>→</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Featured Products Section -->
+    <section id="pwodwi" class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-16">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-b border-black/10 pb-6 mb-10">
+            <div>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight uppercase">PWODWI AN VEDÈT</h2>
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3 mt-4" id="filter-tabs">
+                    <button onclick="filterProducts('TOUT')" data-cat="TOUT" class="filter-btn text-xs font-bold tracking-widest uppercase px-3 py-1.5 bg-brand-black text-white rounded-sm transition-colors">TOUT</button>
+                    <button onclick="filterProducts('GASON')" data-cat="GASON" class="filter-btn text-xs font-bold tracking-widest uppercase px-3 py-1.5 hover:bg-black/10 rounded-sm transition-colors">GASON</button>
+                    <button onclick="filterProducts('FANM')" data-cat="FANM" class="filter-btn text-xs font-bold tracking-widest uppercase px-3 py-1.5 hover:bg-black/10 rounded-sm transition-colors">FANM</button>
+                    <button onclick="filterProducts('SOULYE')" data-cat="SOULYE" class="filter-btn text-xs font-bold tracking-widest uppercase px-3 py-1.5 hover:bg-black/10 rounded-sm transition-colors">SOULYE</button>
+                </div>
+            </div>
+            <button onclick="openAdminModal('products')" class="self-start sm:self-end text-xs font-bold tracking-widest uppercase bg-lime-electric hover:bg-lime-bright text-brand-black px-4 py-2.5 rounded-sm transition-colors flex items-center gap-2">
+                + AJOUTE PWODWI / FOTO
+            </button>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+            <!-- Rendered by JavaScript -->
+        </div>
+    </section>
+
+    <!-- 7. Editorial Lookbook Banner -->
+    <section id="lookbook" class="bg-brand-espresso text-white my-12 overflow-hidden">
+        <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
+            <div class="lg:col-span-5 p-8 sm:p-12 lg:p-16 flex flex-col justify-center space-y-6">
+                <p class="text-[11px] font-bold tracking-[0.2em] uppercase text-lime-electric">NOUVO SEZON</p>
+                <h2 class="font-display font-extrabold text-4xl sm:text-5xl leading-[0.95] tracking-tight uppercase">
+                    SUMMER<br>DAYS.
+                </h2>
+                <p class="text-white/70 text-sm sm:text-base max-w-sm leading-relaxed">
+                    Kote reyèl, moun reyèl. Yon kominote mondyal ki ini pa yon pi gwo vizyon.
+                </p>
+                <div class="pt-2">
+                    <a href="#pwodwi" class="inline-flex items-center gap-3 border border-white/40 hover:bg-white hover:text-brand-black text-xs font-bold tracking-widest uppercase px-6 py-4 transition-all duration-300 rounded-sm">
+                        EKSPLORE LOOKBOOK <span>→</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 relative min-h-[380px] sm:min-h-[480px] grid grid-cols-2">
+                <div class="relative w-full h-full overflow-hidden">
+                    <img id="lookbook-img-1"
+                         src="_ (3).jpeg" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x800/222222/FFFFFF?text=SUMMER+DAYS+1';"
+                         alt="Summer Days Lookbook 1" 
+                         class="w-full h-full object-cover grayscale contrast-110 hover:grayscale-0 transition-all duration-700">
+                    <label for="lookbook-input-1" class="absolute bottom-3 left-3 z-20 cursor-pointer bg-brand-black/85 hover:bg-lime-electric hover:text-brand-black text-white text-[10px] font-bold tracking-widest uppercase px-2.5 py-1.5 rounded-sm transition-colors shadow-lg">
+                        Chanje Foto 1
+                    </label>
+                    <input id="lookbook-input-1" type="file" accept="image/*" class="hidden">
+                </div>
+                <div class="relative w-full h-full overflow-hidden">
+                    <img id="lookbook-img-2"
+                         src="_ (4).jpeg" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x800/333333/FFFFFF?text=SUMMER+DAYS+2';"
+                         alt="Summer Days Lookbook 2" 
+                         class="w-full h-full object-cover grayscale contrast-110 hover:grayscale-0 transition-all duration-700">
+                    <label for="lookbook-input-2" class="absolute bottom-3 right-3 z-20 cursor-pointer bg-brand-black/85 hover:bg-lime-electric hover:text-brand-black text-white text-[10px] font-bold tracking-widest uppercase px-2.5 py-1.5 rounded-sm transition-colors shadow-lg">
+                        Chanje Foto 2
+                    </label>
+                    <input id="lookbook-input-2" type="file" accept="image/*" class="hidden">
+                </div>
+                <div class="absolute bottom-14 left-1/2 -translate-x-1/2 bg-lime-electric text-brand-black font-display font-extrabold text-xs sm:text-sm tracking-widest uppercase px-5 py-3 shadow-xl whitespace-nowrap z-10">
+                    LÒT KOTE · MENM VIZYON
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Contact Section ("KONTAKTE NOU") -->
+    <section id="kontak" class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 bg-white border border-black/10 p-6 sm:p-10 lg:p-14 rounded-sm shadow-sm">
+            <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
+                <div class="space-y-4">
+                    <span class="inline-block bg-lime-electric text-brand-black text-[10px] font-bold tracking-[0.2em] uppercase px-3 py-1 rounded-sm">
+                        SIPÒ KLIYAN
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight uppercase leading-[0.95]">
+                        KONTAKTE<br>NOU
+                    </h2>
+                    <p class="text-sm sm:text-base text-black/70 leading-relaxed">
+                        Ou gen yon kesyon sou gwosè, livrezon oswa pèman MonCash ? Voye yon mesaj dirèk pou ekip **OWN SHOP** la. Tout mesaj ou yo ap parèt nan bwat mesaj Admin nou an imedyatman.
+                    </p>
+                </div>
+
+                <div class="space-y-4 pt-4 border-t border-black/10 text-sm">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 bg-brand-grey rounded-sm flex items-center justify-center font-bold">M</span>
+                        <div>
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-black/50">MonCash</p>
+                            <p class="font-bold" id="contact-moncash-display">+509 3567-7403</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 bg-brand-grey rounded-sm flex items-center justify-center font-bold">N</span>
+                        <div>
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-black/50">NatCash</p>
+                            <p class="font-bold" id="contact-natcash-display">+509 3567-7403</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 bg-brand-grey rounded-sm flex items-center justify-center font-bold">W</span>
+                        <div>
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-black/50">WhatsApp</p>
+                            <p class="font-bold" id="contact-wa-display">+509 35677403</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 bg-brand-grey rounded-sm flex items-center justify-center font-bold">L</span>
+                        <div>
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-black/50">Adrès</p>
+                            <p class="font-bold">Delmas, Pòtoprens, Ayiti</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7">
+                <form id="contact-form" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[11px] font-bold tracking-wider uppercase mb-1.5">Non Konplè *</label>
+                            <input type="text" id="msg-name" required placeholder="Egz: Jean Baptiste"
+                                   class="w-full bg-brand-offwhite border border-black/15 focus:border-brand-black outline-none px-4 py-3 text-sm rounded-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold tracking-wider uppercase mb-1.5">Telefòn / WhatsApp oswa Imèl *</label>
+                            <input type="text" id="msg-contact" required placeholder="Egz: +509 3712-3456"
+                                   class="w-full bg-brand-offwhite border border-black/15 focus:border-brand-black outline-none px-4 py-3 text-sm rounded-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold tracking-wider uppercase mb-1.5">Sijè *</label>
+                        <input type="text" id="msg-subject" required placeholder="Egz: Kesyon sou livrezon oswa gwosè"
+                               class="w-full bg-brand-offwhite border border-black/15 focus:border-brand-black outline-none px-4 py-3 text-sm rounded-sm">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold tracking-wider uppercase mb-1.5">Mesaj Ou *</label>
+                        <textarea id="msg-body" rows="4" required placeholder="Ekri mesaj ou a la..."
+                                  class="w-full bg-brand-offwhite border border-black/15 focus:border-brand-black outline-none px-4 py-3 text-sm rounded-sm resize-none"></textarea>
+                    </div>
+                    <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-brand-black hover:bg-lime-electric hover:text-brand-black text-white text-xs font-bold tracking-widest uppercase px-8 py-4 rounded-sm transition-colors">
+                        VOYE MESAJ LA <span>→</span>
+                    </button>
+                    <p id="contact-success" class="hidden text-xs font-bold text-green-700 bg-green-50 border border-green-200 px-4 py-3 rounded-sm">
+                        Mèsi! Mesaj ou a rive nan bwat mesaj OWN SHOP la. N ap reponn ou trè vit.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Newsletter Section -->
+    <section id="newsletter" class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pb-16 sm:pb-20">
+        <div class="bg-brand-grey border border-black/10 p-8 sm:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8 rounded-sm">
+            <div class="max-w-xl">
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight uppercase mb-3">
+                    REJWENN MOUVMAN AN
+                </h2>
+                <p class="text-black/70 text-sm sm:text-base">
+                    Se pou premye moun ki konnen lè gen nouvo livrezon, edisyon eksklizif ak istwa ki konte.
+                </p>
+            </div>
+            <div class="w-full lg:w-auto lg:min-w-[420px]">
+                <form id="newsletter-form" class="flex items-stretch">
+                    <input type="email" id="newsletter-email" required placeholder="IMÈL OU"
+                           class="flex-1 bg-white border border-black/20 focus:border-brand-black outline-none px-5 py-4 text-xs font-semibold tracking-wider uppercase rounded-l-sm">
+                    <button type="submit" class="bg-brand-black hover:bg-lime-electric hover:text-brand-black text-white font-bold text-lg px-7 transition-colors rounded-r-sm">
+                        →
+                    </button>
+                </form>
+                <p id="newsletter-msg" class="hidden text-xs font-bold text-lime-dark mt-3 uppercase tracking-wider"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. Trust Bar -->
+    <section class="border-t border-b border-black/10 bg-white">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10 grid grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="flex items-center gap-4">
+                <svg class="w-7 h-7 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="square" stroke-width="1.6" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <div>
+                    <h4 class="text-xs font-bold tracking-wider uppercase">100% OTANTIK</h4>
+                    <p class="text-xs text-black/60">Chak pwodwi verifye</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <svg class="w-7 h-7 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="square" stroke-width="1.6" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                </svg>
+                <div>
+                    <h4 class="text-xs font-bold tracking-wider uppercase">LIVREZON RAPID</h4>
+                    <p class="text-xs text-black/60">Rive lakay ou vit</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <svg class="w-7 h-7 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="square" stroke-width="1.6" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                </svg>
+                <div>
+                    <h4 class="text-xs font-bold tracking-wider uppercase">RETOU FASIL</h4>
+                    <p class="text-xs text-black/60">14 jou pou retounen</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <svg class="w-7 h-7 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="square" stroke-width="1.6" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                </svg>
+                <div>
+                    <h4 class="text-xs font-bold tracking-wider uppercase">MONCASH / WHATSAPP</h4>
+                    <p class="text-xs text-black/60">Pèman senp & sekirize</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. Footer -->
+    <footer class="bg-brand-black text-white py-12 px-4 sm:px-6 lg:px-10">
+        <div class="max-w-[1440px] mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+            <a href="#" class="font-display font-extrabold text-2xl tracking-tighter uppercase">OWN SHOP</a>
+            <nav class="flex flex-wrap justify-center items-center gap-6 sm:gap-8 text-[11px] font-bold tracking-[0.15em] uppercase text-white/75">
+                <a href="#pwodwi" class="hover:text-lime-electric transition-colors">ACHTE</a>
+                <a href="#lookbook" class="hover:text-lime-electric transition-colors">SOU NOU</a>
+                <a href="#kontak" class="hover:text-lime-electric transition-colors">KONTAK</a>
+                <button onclick="openAdminModal('messages')" class="hover:text-lime-electric transition-colors uppercase">MESAJ KLIYAN</button>
+                <button onclick="openAdminModal('products')" class="hover:text-lime-electric transition-colors uppercase">ADMIN</button>
+            </nav>
+            <p class="text-[11px] text-white/50 tracking-wider uppercase text-center md:text-right">
+                © 2026 OWN SHOP. TOUT DWA REZÈVE.
+            </p>
+        </div>
+    </footer>
+
+    <!-- SLIDE-OUT SHOPPING CART DRAWER -->
+    <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="flex items-center justify-between p-6 border-b border-black/10">
+            <h3 class="font-display font-extrabold text-xl uppercase tracking-tight">PANYE OU (<span id="drawer-count">0</span>)</h3>
+            <button onclick="toggleCart(false)" class="p-2 hover:bg-black/5 rounded-sm" aria-label="Fèmen panye">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="square" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-5"></div>
+
+        <div class="p-6 border-t border-black/10 bg-brand-offwhite space-y-3">
+            <div class="flex items-center justify-between text-sm font-bold uppercase tracking-wider">
+                <span>SOU-TOTAL (USD)</span>
+                <span id="cart-subtotal" class="font-display text-xl">$0.00</span>
+            </div>
+            <div class="flex items-center justify-between text-xs font-semibold text-black/60 uppercase tracking-wider">
+                <span>EKIVALAN (HTG)</span>
+                <span id="cart-subtotal-htg">0 HTG</span>
+            </div>
+            <p class="text-[11px] text-black/60 pt-1">Livrezon gratis pou tout kòmand ki pi plis pase $100.</p>
+            <button onclick="openCheckoutModal()" class="w-full bg-brand-black hover:bg-lime-electric hover:text-brand-black text-white text-xs font-bold tracking-[0.2em] uppercase py-4 transition-colors rounded-sm">
+                KONFIME KÒMAND
+            </button>
+        </div>
+    </aside>
+
+    <!-- CHECKOUT MODAL (MONCASH & WHATSAPP) -->
+    <div id="checkout-modal" class="fixed inset-0 z-[55] hidden flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-sm shadow-2xl border border-black/10">
+            <div class="sticky top-0 bg-brand-black text-white px-6 py-4 flex items-center justify-between z-10">
+                <div>
+                    <p class="text-[10px] font-bold tracking-[0.2em] uppercase text-lime-electric">ETAP FINAL</p>
+                    <h3 class="font-display font-extrabold text-xl uppercase">KONFIME KÒMAND & PÈMAN</h3>
+                </div>
+                <button onclick="closeCheckoutModal()" class="p-2 hover:bg-white/10 rounded-sm" aria-label="Fèmen">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="square" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-6">
+                <!-- Order Summary -->
+                <div class="bg-brand-offwhite border border-black/10 p-4 rounded-sm">
+                    <h4 class="text-xs font-bold uppercase tracking-widest mb-3">REZIME KÒMAND LAN</h4>
+                    <div id="checkout-summary-list" class="space-y-2 text-sm max-h-40 overflow-y-auto pr-1"></div>
+                    <div class="mt-3 pt-3 border-t border-black/10 flex items-center justify-between font-bold">
+                        <span class="text-xs uppercase tracking-wider">TOTAL POU PEYE</span>
+                        <div class="text-right">
+                            <span id="checkout-total-usd" class="font-display text-lg">$0.00</span>
+                            <span id="checkout-total-htg" class="block text-xs text-black/60">0 HTG</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customer Info -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Non Konplè *</label>
+                        <input type="text" id="co-name" placeholder="Egz: Pierre Louis" class="w-full bg-brand-offwhite border border-black/20 focus:border-brand-black outline-none px-4 py-2.5 text-sm rounded-sm">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Nimewo Telefòn / WhatsApp *</label>
+                        <input type="text" id="co-phone" placeholder="Egz: +509 3712-3456" class="w-full bg-brand-offwhite border border-black/20 focus:border-brand-black outline-none px-4 py-2.5 text-sm rounded-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Adrès Livrezon *</label>
+                    <input type="text" id="co-address" placeholder="Egz: Delmas 33, Ri X, #12, Pòtoprens" class="w-full bg-brand-offwhite border border-black/20 focus:border-brand-black outline-none px-4 py-2.5 text-sm rounded-sm">
+                </div>
+
+                <!-- Payment Method Selector -->
+                <div class="space-y-3">
+                    <label class="block text-[11px] font-bold uppercase tracking-wider">Chwazi Metòd Pèman *</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="flex items-start gap-3 p-3.5 border-2 border-black bg-brand-offwhite rounded-sm cursor-pointer has-[:checked]:border-lime-dark has-[:checked]:bg-lime-electric/15">
+                            <input type="radio" name="paymentMethod" value="MonCash" checked onchange="togglePaymentDetails()" class="mt-1 accent-black">
+                            <div>
+                                <span class="block text-sm font-bold">MonCash</span>
+                                <span class="text-[11px] text-black/60">Transfè dirèk & rapid</span>
+                            </div>
+                        </label>
+                        <label class="flex items-start gap-3 p-3.5 border-2 border-black/20 bg-brand-offwhite rounded-sm cursor-pointer has-[:checked]:border-lime-dark has-[:checked]:bg-lime-electric/15">
+                            <input type="radio" name="paymentMethod" value="NatCash" onchange="togglePaymentDetails()" class="mt-1 accent-black">
+                            <div>
+                                <span class="block text-sm font-bold">NatCash</span>
+                                <span class="text-[11px] text-black/60">Transfè Natcom rapid</span>
+                            </div>
+                        </label>
+                        <label class="flex items-start gap-3 p-3.5 border-2 border-black/20 bg-brand-offwhite rounded-sm cursor-pointer has-[:checked]:border-lime-dark has-[:checked]:bg-lime-electric/15 sm:col-span-2">
+                            <input type="radio" name="paymentMethod" value="Pèman a la livrezon" onchange="togglePaymentDetails()" class="mt-1 accent-black">
+                            <div>
+                                <span class="block text-sm font-bold">Pèman a la livrezon</span>
+                                <span class="text-[11px] text-black/60">Peye lè w resevwa pwodwi a</span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- MonCash Instructions Box -->
+                    <div id="moncash-box" class="bg-red-50 border border-red-200 p-4 rounded-sm space-y-2">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <div>
+                                <p class="text-[10px] font-bold uppercase tracking-widest text-red-700">ENSTRIKSYON MONCASH</p>
+                                <p class="text-sm font-bold text-black mt-0.5">
+                                    Nimewo: <span id="co-moncash-num">+509 3567-7403</span>
+                                </p>
+                                <p class="text-xs text-black/70">Non sou kont lan: <strong id="co-moncash-name">OWN SHOP</strong></p>
+                            </div>
+                            <button type="button" onclick="copyMonCash()" class="bg-red-600 hover:bg-red-700 text-white text-[11px] font-bold uppercase tracking-wider px-3 py-2 rounded-sm transition-colors">
+                                Kopye Nimewo
+                            </button>
+                        </div>
+                        <p class="text-xs text-black/75">
+                            1. Voye montan an sou nimewo MonCash la.<br>
+                            2. Klike bouton vèt la anba a pou voye konfimasyon an ak tout detay kòmand ou a sou WhatsApp.
+                        </p>
+                    </div>
+
+                    <!-- NatCash Instructions Box -->
+                    <div id="natcash-box" class="hidden bg-blue-50 border border-blue-200 p-4 rounded-sm space-y-2">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <div>
+                                <p class="text-[10px] font-bold uppercase tracking-widest text-blue-700">ENSTRIKSYON NATCASH</p>
+                                <p class="text-sm font-bold text-black mt-0.5">
+                                    Nimewo: <span id="co-natcash-num">+509 3567-7403</span>
+                                </p>
+                                <p class="text-xs text-black/70">Non sou kont lan: <strong id="co-natcash-name">OWN SHOP</strong></p>
+                            </div>
+                            <button type="button" onclick="copyNatCash()" class="bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold uppercase tracking-wider px-3 py-2 rounded-sm transition-colors">
+                                Kopye Nimewo
+                            </button>
+                        </div>
+                        <p class="text-xs text-black/75">
+                            1. Voye montan an sou nimewo NatCash la.<br>
+                            2. Klike bouton vèt la anba a pou voye konfimasyon an ak tout detay kòmand ou a sou WhatsApp.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Action Button -->
+                <button type="button" onclick="submitWhatsAppOrder()" class="w-full flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#1fb858] text-white font-display font-extrabold text-sm tracking-wider uppercase py-4 rounded-sm shadow-lg transition-colors">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67Z"/>
+                    </svg>
+                    VOYE KÒMAND SOU WHATSAPP
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN PANEL MODAL (UPLOAD PHOTOS, MANAGE PRODUCTS, CLIENT MESSAGES, SETTINGS) -->
+    <div id="admin-modal" class="fixed inset-0 z-[55] hidden flex items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-5xl max-h-[92vh] flex flex-col rounded-sm shadow-2xl overflow-hidden">
+            <!-- Admin Header -->
+            <div class="bg-brand-black text-white px-6 py-4 flex items-center justify-between">
+                <div>
+                    <p class="text-[10px] font-bold tracking-[0.2em] uppercase text-lime-electric">PANÈL JESYON</p>
+                    <h3 class="font-display font-extrabold text-xl uppercase">OWN SHOP · ADMIN</h3>
+                </div>
+                <button onclick="closeAdminModal()" class="p-2 hover:bg-white/10 rounded-sm" aria-label="Fèmen Admin">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="square" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Admin Tabs -->
+            <div class="bg-brand-grey border-b border-black/10 px-6 flex gap-2 sm:gap-6 overflow-x-auto">
+                <button onclick="switchAdminTab('products')" id="tab-products" class="admin-tab py-3.5 text-xs font-bold uppercase tracking-widest border-b-2 border-brand-black text-brand-black whitespace-nowrap">
+                    Pwodwi & Foto
+                </button>
+                <button onclick="switchAdminTab('messages')" id="tab-messages" class="admin-tab py-3.5 text-xs font-bold uppercase tracking-widest border-b-2 border-transparent text-black/60 hover:text-black whitespace-nowrap flex items-center gap-2">
+                    Mesaj Kliyan & Kòmand
+                    <span id="tab-unread-count" class="bg-lime-electric text-brand-black text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">0</span>
+                </button>
+                <button onclick="switchAdminTab('settings')" id="tab-settings" class="admin-tab py-3.5 text-xs font-bold uppercase tracking-widest border-b-2 border-transparent text-black/60 hover:text-black whitespace-nowrap">
+                    Paramèt MonCash / WhatsApp
+                </button>
+            </div>
+
+            <!-- Admin Body -->
+            <div class="flex-1 overflow-y-auto p-6">
+                <!-- TAB 1: PRODUCTS & EASY PHOTO UPLOAD -->
+                <div id="panel-products" class="space-y-8">
+                    <form id="admin-product-form" class="bg-brand-offwhite border border-black/10 p-5 rounded-sm space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-display font-bold text-lg uppercase" id="admin-form-title">Ajoute yon Nouvo Pwodwi</h4>
+                            <button type="button" id="cancel-edit-btn" onclick="resetProductForm()" class="hidden text-xs font-bold underline uppercase text-red-600">Anile modifikasyon</button>
+                        </div>
+                        <input type="hidden" id="edit-product-id">
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Non Pwodwi a *</label>
+                                    <input type="text" id="prod-name" required placeholder="Egz: Hoodie OWN Limited" class="w-full bg-white border border-black/20 focus:border-brand-black outline-none px-3.5 py-2.5 text-sm rounded-sm">
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Pri (USD $) *</label>
+                                        <input type="number" id="prod-price" required min="1" step="0.01" placeholder="85" class="w-full bg-white border border-black/20 focus:border-brand-black outline-none px-3.5 py-2.5 text-sm rounded-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Kategori *</label>
+                                        <select id="prod-category" class="w-full bg-white border border-black/20 focus:border-brand-black outline-none px-3.5 py-2.5 text-sm rounded-sm">
+                                            <option value="GASON">GASON</option>
+                                            <option value="FANM">FANM</option>
+                                            <option value="SOULYE">SOULYE</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Badj (Opsyonèl)</label>
+                                    <select id="prod-badge" class="w-full bg-white border border-black/20 focus:border-brand-black outline-none px-3.5 py-2.5 text-sm rounded-sm">
+                                        <option value="">Okenn badj</option>
+                                        <option value="NOUVO">NOUVO</option>
+                                        <option value="PI BON VANT">PI BON VANT</option>
+                                        <option value="TANDANS">TANDANS</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Photo Upload (Drag & Drop + URL) -->
+                            <div class="space-y-2">
+                                <label class="block text-[11px] font-bold uppercase tracking-wider">Foto Pwodwi a (Télécharge oswa URL) *</label>
+                                <div id="dropzone" class="relative border-2 border-dashed border-black/25 bg-white rounded-sm p-4 text-center cursor-pointer hover:border-brand-black transition-colors">
+                                    <input type="file" id="prod-file" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                                    <div id="dropzone-placeholder" class="space-y-1 py-2">
+                                        <svg class="w-7 h-7 mx-auto text-black/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="square" stroke-width="1.6" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                        </svg>
+                                        <p class="text-xs font-bold">Klike la oswa glise yon foto isit</p>
+                                        <p class="text-[10px] text-black/50">JPG, PNG, WebP (li sove otomatikman)</p>
+                                    </div>
+                                    <img id="prod-preview" class="hidden w-full h-32 object-cover rounded-sm mx-auto" alt="Apèsi foto">
+                                </div>
+                                <input type="url" id="prod-url" placeholder="Oswa kole yon lyen foto (https://...)" class="w-full bg-white border border-black/20 focus:border-brand-black outline-none px-3.5 py-2 text-xs rounded-sm">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="bg-brand-black hover:bg-lime-electric hover:text-brand-black text-white text-xs font-bold tracking-widest uppercase px-6 py-3 rounded-sm transition-colors">
+                            SOVE PWODWI A
+                        </button>
+                    </form>
+
+                    <!-- Existing Products List -->
+                    <div>
+                        <h4 class="font-display font-bold text-base uppercase mb-3">Lis Pwodwi Sou Sit La (<span id="admin-prod-count">0</span>)</h4>
+                        <div id="admin-product-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: CLIENT MESSAGES & SAVED ORDERS -->
+                <div id="panel-messages" class="hidden space-y-4">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <h4 class="font-display font-bold text-lg uppercase">Bwat Mesaj Kliyan & Kòmand WhatsApp</h4>
+                        <button onclick="clearAllMessages()" class="text-[11px] font-bold uppercase text-red-600 hover:underline">Efase tout mesaj</button>
+                    </div>
+                    <div id="admin-messages-list" class="space-y-3"></div>
+                </div>
+
+                <!-- TAB 3: STORE SETTINGS -->
+                <div id="panel-settings" class="hidden max-w-lg space-y-4">
+                    <h4 class="font-display font-bold text-lg uppercase">Paramèt Pèman & Kontak Boutik La</h4>
+                    <form id="admin-settings-form" class="bg-brand-offwhite border border-black/10 p-5 rounded-sm space-y-4">
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Nimewo MonCash</label>
+                            <input type="text" id="set-moncash-num" class="w-full bg-white border border-black/20 px-3.5 py-2.5 text-sm rounded-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Non sou kont MonCash la</label>
+                            <input type="text" id="set-moncash-name" class="w-full bg-white border border-black/20 px-3.5 py-2.5 text-sm rounded-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Nimewo NatCash</label>
+                            <input type="text" id="set-natcash-num" class="w-full bg-white border border-black/20 px-3.5 py-2.5 text-sm rounded-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Non sou kont NatCash la</label>
+                            <input type="text" id="set-natcash-name" class="w-full bg-white border border-black/20 px-3.5 py-2.5 text-sm rounded-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Nimewo WhatsApp (san "+" ni espas, egz: 50935677403)</label>
+                            <input type="text" id="set-whatsapp" class="w-full bg-white border border-black/20 px-3.5 py-2.5 text-sm rounded-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">To Echanj (1 USD = ? HTG)</label>
+                            <input type="number" id="set-rate" min="1" class="w-full bg-white border border-black/20 px-3.5 py-2.5 text-sm rounded-sm">
+                        </div>
+                        <button type="submit" class="bg-brand-black hover:bg-lime-electric hover:text-brand-black text-white text-xs font-bold tracking-widest uppercase px-6 py-3 rounded-sm transition-colors">
+                            SOVE PARAMÈT YO
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 z-[70] bg-brand-black text-white text-xs font-bold tracking-wider uppercase px-6 py-4 shadow-2xl border-l-4 border-lime-electric transition-all duration-300 pointer-events-none toast-enter">
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script type="module">
+        // =========================================================================
+        // 1. KONFIGIRASYON FIREBASE (BACKEND SEKIRIZE)
+        // =========================================================================
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import {
+            getFirestore, collection, addDoc, doc, setDoc,
+            onSnapshot, serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const ADMIN_EMAIL = "Mandreson555@gmail.com";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyD7wOnPtKYzyO0MkxN6dQjZmQJCjYS5hQo",
+            authDomain: "own-shop-f8217.firebaseapp.com",
+            projectId: "own-shop-f8217",
+            storageBucket: "own-shop-f8217.firebasestorage.app",
+            messagingSenderId: "429991823894",
+            appId: "1:429991823894:web:efe1ce1806486df0e44337"
+        };
+
+        const isFirebaseReady = Boolean(firebaseConfig.apiKey);
+        let app = null, auth = null, db = null;
+        if (isFirebaseReady) {
+            app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app);
+        }
+
+        // Storage Keys (backup lokal si Firebase poko gen done)
+        const STORAGE_PRODUCTS = 'ownshop_products_v1';
+        const STORAGE_MESSAGES = 'ownshop_messages_v1';
+        const STORAGE_SETTINGS = 'ownshop_settings_v1';
+        const STORAGE_CART = 'ownshop_cart_v1';
+
+        // Default Catalog
+        const defaultProducts = [
+            {
+                id: 1,
+                name: 'Core Hoodie',
+                price: 110,
+                badge: 'PI BON VANT',
+                category: 'GASON',
+                image: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=700&q=80',
+                colors: ['#0D0D0D', '#B8F23B', '#D4D4D4']
+            },
+            {
+                id: 2,
+                name: 'Graphic Tee',
+                price: 60,
+                badge: 'NOUVO',
+                category: 'FANM',
+                image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80',
+                colors: ['#FFFFFF', '#0D0D0D']
+            },
+            {
+                id: 3,
+                name: 'Cargo Utility',
+                price: 130,
+                badge: '',
+                category: 'GASON',
+                image: 'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=700&q=80',
+                colors: ['#0D0D0D', '#52525B']
+            },
+            {
+                id: 4,
+                name: 'V1 Sneaker',
+                price: 160,
+                badge: 'TANDANS',
+                category: 'SOULYE',
+                image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=700&q=80',
+                colors: ['#0D0D0D', '#FFFFFF']
+            }
+        ];
+
+        const defaultSettings = {
+            moncashNumber: '+509 3567-7403',
+            moncashName: 'OWN SHOP',
+            natcashNumber: '+509 3567-7403',
+            natcashName: 'OWN SHOP',
+            whatsappNumber: '50935677403',
+            htgRate: 132
+        };
+
+        // Load State
+        let products = JSON.parse(localStorage.getItem(STORAGE_PRODUCTS)) || defaultProducts;
+        let messages = JSON.parse(localStorage.getItem(STORAGE_MESSAGES)) || [];
+        let settings = { ...defaultSettings, ...(JSON.parse(localStorage.getItem(STORAGE_SETTINGS)) || {}) };
+        let cart = JSON.parse(localStorage.getItem(STORAGE_CART)) || [];
+        let wishlist = new Set();
+        let activeFilter = 'TOUT';
+        let uploadedImageDataUrl = '';
+
+        // Expose functions globally for inline onclick handlers
+        window.filterProducts = filterProducts;
+        window.toggleMobileMenu = toggleMobileMenu;
+        window.openAdminModal = openAdminModal;
+        window.closeAdminModal = closeAdminModal;
+        window.switchAdminTab = switchAdminTab;
+        window.toggleCart = toggleCart;
+        window.addToCart = addToCart;
+        window.changeQty = changeQty;
+        window.removeItem = removeItem;
+        window.toggleWishlist = toggleWishlist;
+        window.showWishlistCount = showWishlistCount;
+        window.openCheckoutModal = openCheckoutModal;
+        window.closeCheckoutModal = closeCheckoutModal;
+        window.togglePaymentDetails = togglePaymentDetails;
+        window.copyMonCash = copyMonCash;
+        window.copyNatCash = copyNatCash;
+        window.submitWhatsAppOrder = submitWhatsAppOrder;
+        window.editProduct = editProduct;
+        window.deleteProduct = deleteProduct;
+        window.resetProductForm = resetProductForm;
+        window.markAsRead = markAsRead;
+        window.deleteMessage = deleteMessage;
+        window.clearAllMessages = clearAllMessages;
+
+        // Helpers
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_PRODUCTS, JSON.stringify(products));
+                localStorage.setItem(STORAGE_MESSAGES, JSON.stringify(messages));
+                localStorage.setItem(STORAGE_SETTINGS, JSON.stringify(settings));
+                localStorage.setItem(STORAGE_CART, JSON.stringify(cart));
+            } catch (e) {
+                console.error('Erè pandan sove done yo:', e);
+            }
+        }
+
+        function formatHTG(usd) {
+            return Math.round(usd * settings.htgRate).toLocaleString('en-US') + ' HTG';
+        }
+
+        function applySettingsToUI() {
+            document.getElementById('contact-moncash-display').textContent = settings.moncashNumber;
+            document.getElementById('contact-natcash-display').textContent = settings.natcashNumber;
+            document.getElementById('contact-wa-display').textContent = '+' + settings.whatsappNumber.replace(/\D/g, '');
+            document.getElementById('co-moncash-num').textContent = settings.moncashNumber;
+            document.getElementById('co-moncash-name').textContent = settings.moncashName;
+            document.getElementById('co-natcash-num').textContent = settings.natcashNumber;
+            document.getElementById('co-natcash-name').textContent = settings.natcashName;
+            document.getElementById('set-moncash-num').value = settings.moncashNumber;
+            document.getElementById('set-moncash-name').value = settings.moncashName;
+            document.getElementById('set-natcash-num').value = settings.natcashNumber;
+            document.getElementById('set-natcash-name').value = settings.natcashName;
+            document.getElementById('set-whatsapp').value = settings.whatsappNumber;
+            document.getElementById('set-rate').value = settings.htgRate;
+        }
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            applySettingsToUI();
+            renderProducts();
+            updateCartUI();
+            updateUnreadBadge();
+            startCountdown();
+
+            document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+
+            // Real-time Firebase sync for public products & settings
+            if (isFirebaseReady) {
+                onSnapshot(collection(db, "products"), (snap) => {
+                    if (!snap.empty) {
+                        products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                        renderProducts();
+                        renderAdminProducts();
+                    }
+                });
+                onSnapshot(doc(db, "config", "store"), (snap) => {
+                    if (snap.exists()) {
+                        settings = { ...defaultSettings, ...snap.data() };
+                        applySettingsToUI();
+                        updateCartUI();
+                    }
+                });
+            }
+
+            // Contact Form Submission (Firebase + local fallback)
+            document.getElementById('contact-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const name = document.getElementById('msg-name').value.trim();
+                const contact = document.getElementById('msg-contact').value.trim();
+                const subject = document.getElementById('msg-subject').value.trim();
+                const body = document.getElementById('msg-body').value.trim();
+
+                const msgData = {
+                    type: 'MESAJ',
+                    name,
+                    contact,
+                    subject,
+                    body,
+                    date: new Date().toLocaleString('ht-HT'),
+                    read: false
+                };
+
+                if (isFirebaseReady) {
+                    try {
+                        await addDoc(collection(db, "messages"), { ...msgData, createdAt: serverTimestamp() });
+                    } catch (err) {
+                        console.error('Erè Firebase mesaj:', err);
+                    }
+                }
+
+                messages.unshift({ id: Date.now(), ...msgData });
+                saveState();
+                updateUnreadBadge();
+                e.target.reset();
+                const ok = document.getElementById('contact-success');
+                ok.classList.remove('hidden');
+                showToast('Mesaj ou a voye ak siksè!');
+                setTimeout(() => ok.classList.add('hidden'), 6000);
+            });
+
+            // Newsletter Form
+            document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const msg = document.getElementById('newsletter-msg');
+                msg.textContent = 'MÈSI! OU ENSKRI AK SIKSÈ NAN LIS VIP OWN SHOP LA.';
+                msg.classList.remove('hidden');
+                e.target.reset();
+                showToast('Mèsi! Ou enskri nan nouvèl OWN SHOP.');
+            });
+
+            // Drag & Drop Photo Upload
+            setupDropzone();
+
+            // Admin Product Form
+            document.getElementById('admin-product-form').addEventListener('submit', handleProductSave);
+
+            // Admin Settings Form
+            document.getElementById('admin-settings-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                settings.moncashNumber = document.getElementById('set-moncash-num').value.trim() || defaultSettings.moncashNumber;
+                settings.moncashName = document.getElementById('set-moncash-name').value.trim() || defaultSettings.moncashName;
+                settings.natcashNumber = document.getElementById('set-natcash-num').value.trim() || defaultSettings.natcashNumber;
+                settings.natcashName = document.getElementById('set-natcash-name').value.trim() || defaultSettings.natcashName;
+                settings.whatsappNumber = document.getElementById('set-whatsapp').value.replace(/\D/g, '') || defaultSettings.whatsappNumber;
+                settings.htgRate = Number(document.getElementById('set-rate').value) || defaultSettings.htgRate;
+                saveState();
+                if (isFirebaseReady && auth && auth.currentUser && auth.currentUser.email === ADMIN_EMAIL) {
+                    try {
+                        await setDoc(doc(db, "config", "store"), settings, { merge: true });
+                    } catch (err) {
+                        console.error('Erè sove paramèt Firebase:', err);
+                    }
+                }
+                applySettingsToUI();
+                updateCartUI();
+                showToast('Paramèt MonCash, NatCash ak WhatsApp yo sove!');
+            });
+
+            // Hero Image Upload & Persistence
+            const heroImgEl = document.getElementById('hero-main-img');
+            const heroInputEl = document.getElementById('hero-img-input');
+            const savedHeroImg = localStorage.getItem('ownshop_hero_img_v1');
+            if (savedHeroImg && heroImgEl) {
+                heroImgEl.src = savedHeroImg;
+            }
+            if (heroInputEl && heroImgEl) {
+                heroInputEl.addEventListener('change', (e) => {
+                    const file = e.target.files[0];
+                    if (!file || !file.type.startsWith('image/')) {
+                        showToast('Tanpri chwazi yon fichye imaj (JPG, PNG, WebP).');
+                        return;
+                    }
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                        heroImgEl.src = ev.target.result;
+                        try {
+                            localStorage.setItem('ownshop_hero_img_v1', ev.target.result);
+                        } catch (err) {
+                            console.warn('Imaj la twò gwo pou sove nan localStorage:', err);
+                        }
+                        showToast('Foto Hero a mete ajou!');
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            // Lookbook Images Upload & Persistence
+            [
+                { imgId: 'lookbook-img-1', inputId: 'lookbook-input-1', storageKey: 'ownshop_lookbook_img_1' },
+                { imgId: 'lookbook-img-2', inputId: 'lookbook-input-2', storageKey: 'ownshop_lookbook_img_2' }
+            ].forEach(({ imgId, inputId, storageKey }) => {
+                const imgEl = document.getElementById(imgId);
+                const inputEl = document.getElementById(inputId);
+                const savedImg = localStorage.getItem(storageKey);
+                if (savedImg && imgEl) {
+                    imgEl.src = savedImg;
+                }
+                if (inputEl && imgEl) {
+                    inputEl.addEventListener('change', (e) => {
+                        const file = e.target.files[0];
+                        if (!file || !file.type.startsWith('image/')) {
+                            showToast('Tanpri chwazi yon fichye imaj (JPG, PNG, WebP).');
+                            return;
+                        }
+                        const reader = new FileReader();
+                        reader.onload = (ev) => {
+                            imgEl.src = ev.target.result;
+                            try {
+                                localStorage.setItem(storageKey, ev.target.result);
+                            } catch (err) {
+                                console.warn('Imaj la twò gwo pou sove nan localStorage:', err);
+                            }
+                            showToast('Foto Lookbook la mete ajou!');
+                        };
+                        reader.readAsDataURL(file);
+                    });
+                }
+            });
+        });
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // Render Storefront Products
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const filtered = activeFilter === 'TOUT' ? products : products.filter(p => p.category === activeFilter);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-black/50 text-sm font-bold uppercase">Pa gen pwodwi nan kategori sa a.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(product => {
+                const isWished = wishlist.has(product.id);
+                return `
+                    <article class="group flex flex-col bg-white border border-black/10 rounded-sm overflow-hidden hover:border-black/30 transition-all duration-300">
+                        <div class="relative aspect-[4/5] bg-brand-grey overflow-hidden">
+                            ${product.badge ? `
+                                <span class="absolute top-3 left-3 z-10 bg-lime-electric text-brand-black text-[10px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-sm">
+                                    ${product.badge}
+                                </span>
+                            ` : ''}
+                            <button onclick="toggleWishlist(${product.id})" aria-label="Ajoute nan favori"
+                                    class="absolute top-3 right-3 z-10 w-9 h-9 bg-white/90 hover:bg-white rounded-full flex items-center justify-center shadow-sm transition-transform active:scale-90">
+                                <svg class="w-4 h-4 ${isWished ? 'fill-brand-black text-brand-black' : 'fill-none text-black'}" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="square" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </button>
+                            <img src="${product.image}" 
+                                 onerror="this.onerror=null;this.src='https://placehold.co/600x750/ecece9/0d0d0d?text=${encodeURIComponent(product.name)}';"
+                                 alt="${product.name}" 
+                                 class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                        </div>
+
+                        <div class="p-4 flex flex-col flex-1 justify-between gap-4">
+                            <div>
+                                <div class="flex items-start justify-between gap-2">
+                                    <h3 class="font-display font-bold text-base uppercase tracking-tight">${product.name}</h3>
+                                    <div class="text-right">
+                                        <span class="font-bold text-sm block">$${Number(product.price).toFixed(2)}</span>
+                                        <span class="text-[10px] text-black/50">${formatHTG(product.price)}</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-1.5 mt-2">
+                                    ${(product.colors || ['#0D0D0D']).map(c => `
+                                        <span class="w-3.5 h-3.5 rounded-full border border-black/20" style="background-color: ${c};"></span>
+                                    `).join('')}
+                                </div>
+                            </div>
+                            <button onclick="addToCart(${product.id})" 
+                                    class="w-full bg-brand-black hover:bg-lime-electric hover:text-brand-black text-white text-[11px] font-bold tracking-widest uppercase py-3 transition-colors rounded-sm">
+                                AJOUTE NAN PANYE
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function filterProducts(category, shouldScroll = false) {
+            activeFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.classList.add('bg-brand-black', 'text-white');
+                    btn.classList.remove('hover:bg-black/10');
+                } else {
+                    btn.classList.remove('bg-brand-black', 'text-white');
+                    btn.classList.add('hover:bg-black/10');
+                }
+            });
+            renderProducts();
+            if (shouldScroll) {
+                document.getElementById('pwodwi').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Wishlist
+        function toggleWishlist(id) {
+            if (wishlist.has(id)) {
+                wishlist.delete(id);
+                showToast('Retire nan lis favori ou.');
+            } else {
+                wishlist.add(id);
+                showToast('Ajoute nan lis favori ou!');
+            }
+            document.getElementById('wishlist-dot').classList.toggle('hidden', wishlist.size === 0);
+            renderProducts();
+        }
+
+        function showWishlistCount() {
+            showToast(`Ou gen ${wishlist.size} pwodwi nan favori ou.`);
+        }
+
+        // Cart
+        function toggleCart(open) {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            if (open) {
+                overlay.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                overlay.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id: product.id, name: product.name, price: Number(product.price), image: product.image, qty: 1 });
+            }
+            saveState();
+            updateCartUI();
+            showToast(`${product.name} ajoute nan panye ou!`);
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+            saveState();
+            updateCartUI();
+        }
+
+        function removeItem(id) {
+            cart = cart.filter(i => i.id !== id);
+            saveState();
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+            const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+            document.getElementById('cart-count').textContent = totalItems;
+            document.getElementById('drawer-count').textContent = totalItems;
+            document.getElementById('cart-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('cart-subtotal-htg').textContent = formatHTG(subtotal);
+
+            const container = document.getElementById('cart-items');
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 text-black/50">
+                        <p class="text-sm font-bold uppercase tracking-wider">Panye ou vid</p>
+                        <p class="text-xs mt-1">Ajoute kèk pwodwi pou kòmanse.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex gap-4 pb-5 border-b border-black/10">
+                    <img src="${item.image}" alt="${item.name}" class="w-20 h-24 object-cover bg-brand-grey rounded-sm">
+                    <div class="flex-1 flex flex-col justify-between">
+                        <div class="flex justify-between items-start gap-2">
+                            <h4 class="font-display font-bold text-sm uppercase">${item.name}</h4>
+                            <button onclick="removeItem(${item.id})" class="text-[10px] text-black/50 hover:text-black underline uppercase">Retire</button>
+                        </div>
+                        <div class="flex justify-between items-center mt-2">
+                            <div class="inline-flex items-center border border-black/20 rounded-sm">
+                                <button onclick="changeQty(${item.id}, -1)" class="px-2.5 py-1 hover:bg-black/5 text-xs font-bold">-</button>
+                                <span class="px-2.5 py-1 text-xs font-bold">${item.qty}</span>
+                                <button onclick="changeQty(${item.id}, 1)" class="px-2.5 py-1 hover:bg-black/5 text-xs font-bold">+</button>
+                            </div>
+                            <span class="font-bold text-sm">$${(item.price * item.qty).toFixed(2)}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Checkout Modal (MonCash & WhatsApp)
+        function openCheckoutModal() {
+            if (cart.length === 0) {
+                showToast('Panye ou vid. Ajoute yon pwodwi anvan.');
+                return;
+            }
+            toggleCart(false);
+
+            const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            document.getElementById('checkout-summary-list').innerHTML = cart.map(i => `
+                <div class="flex justify-between items-center">
+                    <span>${i.qty}x ${i.name}</span>
+                    <span class="font-bold">$${(i.price * i.qty).toFixed(2)}</span>
+                </div>
+            `).join('');
+            document.getElementById('checkout-total-usd').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('checkout-total-htg').textContent = formatHTG(subtotal);
+            document.getElementById('checkout-modal').classList.remove('hidden');
+            togglePaymentDetails();
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal').classList.add('hidden');
+        }
+
+        function togglePaymentDetails() {
+            const method = document.querySelector('input[name="paymentMethod"]:checked')?.value;
+            document.getElementById('moncash-box').classList.toggle('hidden', method !== 'MonCash');
+            document.getElementById('natcash-box').classList.toggle('hidden', method !== 'NatCash');
+        }
+
+        function copyTextToClipboard(text, label) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).catch(() => {});
+            }
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast(`Nimewo ${label} kopye: ${text}`);
+        }
+
+        function copyMonCash() {
+            copyTextToClipboard(settings.moncashNumber, 'MonCash');
+        }
+
+        function copyNatCash() {
+            copyTextToClipboard(settings.natcashNumber, 'NatCash');
+        }
+
+        async function submitWhatsAppOrder() {
+            const name = document.getElementById('co-name').value.trim();
+            const phone = document.getElementById('co-phone').value.trim();
+            const address = document.getElementById('co-address').value.trim();
+            const method = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'MonCash';
+
+            if (!name || !phone || !address) {
+                showToast('Tanpri ranpli non w, telefòn ou, ak adrès livrezon an.');
+                return;
+            }
+
+            const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            const itemsText = cart.map(i => `- ${i.qty}x ${i.name} ($${(i.price * i.qty).toFixed(2)})`).join('\n');
+
+            const orderText = [
+                `NOUVO KÒMAND - OWN SHOP`,
+                `Kliyan: ${name}`,
+                `Telefòn: ${phone}`,
+                `Adrès: ${address}`,
+                `Metòd Pèman: ${method}`,
+                ``,
+                `Pwodwi yo:`,
+                itemsText,
+                ``,
+                `TOTAL: $${subtotal.toFixed(2)} (${formatHTG(subtotal)})`
+            ].join('\n');
+
+            const orderDoc = {
+                type: 'KÒMAND',
+                name,
+                contact: phone,
+                subject: `Kòmand (${method}) - $${subtotal.toFixed(2)}`,
+                body: `Adrès: ${address}\n\n${itemsText}\n\nTotal: $${subtotal.toFixed(2)} (${formatHTG(subtotal)})`,
+                date: new Date().toLocaleString('ht-HT'),
+                read: false
+            };
+
+            if (isFirebaseReady) {
+                try {
+                    await addDoc(collection(db, "messages"), { ...orderDoc, createdAt: serverTimestamp() });
+                } catch (err) {
+                    console.error('Erè Firebase kòmand:', err);
+                }
+            }
+
+            messages.unshift({ id: Date.now(), ...orderDoc });
+
+            cart = [];
+            saveState();
+            updateCartUI();
+            updateUnreadBadge();
+            closeCheckoutModal();
+
+            const waUrl = `https://wa.me/${settings.whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent(orderText)}`;
+            window.open(waUrl, '_blank', 'noopener');
+            showToast('Kòmand lan sove epi louvri sou WhatsApp!');
+        }
+
+        // Admin Panel
+        function openAdminModal(tab = 'products') {
+            document.getElementById('admin-modal').classList.remove('hidden');
+            switchAdminTab(tab);
+        }
+
+        function closeAdminModal() {
+            document.getElementById('admin-modal').classList.add('hidden');
+        }
+
+        function switchAdminTab(tab) {
+            ['products', 'messages', 'settings'].forEach(t => {
+                document.getElementById(`panel-${t}`).classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === tab) {
+                    btn.classList.add('border-brand-black', 'text-brand-black');
+                    btn.classList.remove('border-transparent', 'text-black/60');
+                } else {
+                    btn.classList.remove('border-brand-black', 'text-brand-black');
+                    btn.classList.add('border-transparent', 'text-black/60');
+                }
+            });
+            if (tab === 'products') renderAdminProducts();
+            if (tab === 'messages') renderAdminMessages();
+        }
+
+        function setupDropzone() {
+            const dropzone = document.getElementById('dropzone');
+            const fileInput = document.getElementById('prod-file');
+
+            const handleFile = (file) => {
+                if (!file || !file.type.startsWith('image/')) {
+                    showToast('Tanpri chwazi yon fichye imaj (JPG, PNG, WebP).');
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    uploadedImageDataUrl = e.target.result;
+                    const preview = document.getElementById('prod-preview');
+                    preview.src = uploadedImageDataUrl;
+                    preview.classList.remove('hidden');
+                    document.getElementById('dropzone-placeholder').classList.add('hidden');
+                };
+                reader.readAsDataURL(file);
+            };
+
+            fileInput.addEventListener('change', (e) => handleFile(e.target.files[0]));
+            dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dropzone-active'); });
+            dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dropzone-active'));
+            dropzone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropzone.classList.remove('dropzone-active');
+                handleFile(e.dataTransfer.files[0]);
+            });
+        }
+
+        function handleProductSave(e) {
+            e.preventDefault();
+            const editId = document.getElementById('edit-product-id').value;
+            const name = document.getElementById('prod-name').value.trim();
+            const price = Number(document.getElementById('prod-price').value);
+            const category = document.getElementById('prod-category').value;
+            const badge = document.getElementById('prod-badge').value;
+            const urlInput = document.getElementById('prod-url').value.trim();
+
+            const finalImage = uploadedImageDataUrl || urlInput || 'https://placehold.co/600x750/181412/B8F23B?text=OWN+SHOP';
+
+            if (editId) {
+                const idx = products.findIndex(p => p.id == editId);
+                if (idx !== -1) {
+                    products[idx] = { ...products[idx], name, price, category, badge, image: finalImage };
+                    showToast('Pwodwi a modifye ak siksè!');
+                }
+            } else {
+                products.unshift({
+                    id: Date.now(),
+                    name,
+                    price,
+                    category,
+                    badge,
+                    image: finalImage,
+                    colors: ['#0D0D0D', '#B8F23B']
+                });
+                showToast('Nouvo pwodwi a ajoute sou sit la!');
+            }
+
+            saveState();
+            resetProductForm();
+            renderProducts();
+            renderAdminProducts();
+        }
+
+        function editProduct(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+            document.getElementById('edit-product-id').value = p.id;
+            document.getElementById('prod-name').value = p.name;
+            document.getElementById('prod-price').value = p.price;
+            document.getElementById('prod-category').value = p.category;
+            document.getElementById('prod-badge').value = p.badge || '';
+            document.getElementById('prod-url').value = p.image.startsWith('data:') ? '' : p.image;
+            uploadedImageDataUrl = p.image.startsWith('data:') ? p.image : '';
+
+            const preview = document.getElementById('prod-preview');
+            preview.src = p.image;
+            preview.classList.remove('hidden');
+            document.getElementById('dropzone-placeholder').classList.add('hidden');
+            document.getElementById('admin-form-title').textContent = 'Modifye Pwodwi a';
+            document.getElementById('cancel-edit-btn').classList.remove('hidden');
+        }
+
+        function deleteProduct(id) {
+            products = products.filter(p => p.id !== id);
+            saveState();
+            renderProducts();
+            renderAdminProducts();
+            showToast('Pwodwi a efase.');
+        }
+
+        function resetProductForm() {
+            document.getElementById('admin-product-form').reset();
+            document.getElementById('edit-product-id').value = '';
+            uploadedImageDataUrl = '';
+            document.getElementById('prod-preview').classList.add('hidden');
+            document.getElementById('dropzone-placeholder').classList.remove('hidden');
+            document.getElementById('admin-form-title').textContent = 'Ajoute yon Nouvo Pwodwi';
+            document.getElementById('cancel-edit-btn').classList.add('hidden');
+        }
+
+        function renderAdminProducts() {
+            document.getElementById('admin-prod-count').textContent = products.length;
+            const list = document.getElementById('admin-product-list');
+            list.innerHTML = products.map(p => `
+                <div class="flex gap-3 p-3 bg-white border border-black/10 rounded-sm items-center">
+                    <img src="${p.image}" alt="${p.name}" class="w-16 h-20 object-cover rounded-sm bg-brand-grey flex-shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <h5 class="font-bold text-xs uppercase truncate">${p.name}</h5>
+                        <p class="text-xs text-black/60">$${Number(p.price).toFixed(2)} · ${p.category}</p>
+                        <div class="flex gap-2 mt-2">
+                            <button onclick="editProduct(${p.id})" class="text-[10px] font-bold uppercase px-2 py-1 bg-brand-grey hover:bg-lime-electric rounded-sm">Modifye</button>
+                            <button onclick="deleteProduct(${p.id})" class="text-[10px] font-bold uppercase px-2 py-1 bg-red-50 text-red-600 hover:bg-red-100 rounded-sm">Efase</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Admin Messages Inbox
+        function updateUnreadBadge() {
+            const unread = messages.filter(m => !m.read).length;
+            const badge = document.getElementById('admin-unread-badge');
+            const tabCount = document.getElementById('tab-unread-count');
+            badge.textContent = unread;
+            badge.classList.toggle('hidden', unread === 0);
+            tabCount.textContent = unread;
+        }
+
+        function markAsRead(id) {
+            const m = messages.find(x => x.id === id);
+            if (m) {
+                m.read = true;
+                saveState();
+                updateUnreadBadge();
+                renderAdminMessages();
+            }
+        }
+
+        function deleteMessage(id) {
+            messages = messages.filter(x => x.id !== id);
+            saveState();
+            updateUnreadBadge();
+            renderAdminMessages();
+        }
+
+        function clearAllMessages() {
+            messages = [];
+            saveState();
+            updateUnreadBadge();
+            renderAdminMessages();
+            showToast('Tout mesaj yo efase.');
+        }
+
+        function renderAdminMessages() {
+            const container = document.getElementById('admin-messages-list');
+            if (messages.length === 0) {
+                container.innerHTML = `<div class="text-center py-12 bg-brand-offwhite border border-black/10 rounded-sm text-sm text-black/60">Pa gen mesaj kliyan ni kòmand pou kounye a.</div>`;
+                return;
+            }
+
+            container.innerHTML = messages.map(m => {
+                const digits = (m.contact || '').replace(/\D/g, '');
+                const replyUrl = digits ? `https://wa.me/${digits}?text=${encodeURIComponent(`Bonjou ${m.name}, mèsi paske w kontakte OWN SHOP.`)}` : null;
+                return `
+                    <div class="p-4 border rounded-sm ${m.read ? 'bg-white border-black/10' : 'bg-lime-electric/10 border-lime-dark'} space-y-2">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-sm ${m.type === 'KÒMAND' ? 'bg-brand-black text-lime-electric' : 'bg-brand-grey text-black'}">
+                                        ${m.type}
+                                    </span>
+                                    ${!m.read ? `<span class="text-[10px] font-bold uppercase text-lime-dark">• NOUVO</span>` : ''}
+                                </div>
+                                <h5 class="font-display font-bold text-base mt-1">${m.subject}</h5>
+                                <p class="text-xs text-black/60">De: <strong>${m.name}</strong> (${m.contact}) · ${m.date}</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                ${replyUrl ? `<a href="${replyUrl}" target="_blank" rel="noopener" class="text-[10px] font-bold uppercase px-2.5 py-1.5 bg-[#25D366] text-white rounded-sm">Reponn WhatsApp</a>` : ''}
+                                ${!m.read ? `<button onclick="markAsRead(${m.id})" class="text-[10px] font-bold uppercase px-2.5 py-1.5 bg-brand-black text-white rounded-sm">Make kòm li</button>` : ''}
+                                <button onclick="deleteMessage(${m.id})" class="text-[10px] font-bold uppercase px-2.5 py-1.5 bg-red-50 text-red-600 rounded-sm">Efase</button>
+                            </div>
+                        </div>
+                        <pre class="text-xs bg-brand-offwhite p-3 rounded-sm whitespace-pre-wrap font-sans text-black/80">${m.body}</pre>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Toast Notification
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('toast-enter');
+            toast.classList.add('toast-active');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('toast-active');
+                toast.classList.add('toast-enter');
+            }, 3200);
+        }
+
+        // Countdown Timer
+        function startCountdown() {
+            let totalSeconds = (6 * 86400) + (14 * 3600) + (27 * 60) + 33;
+            const dEl = document.getElementById('cd-days');
+            const hEl = document.getElementById('cd-hours');
+            const mEl = document.getElementById('cd-mins');
+            const sEl = document.getElementById('cd-secs');
+
+            setInterval(() => {
+                if (totalSeconds <= 0) return;
+                totalSeconds--;
+                dEl.textContent = String(Math.floor(totalSeconds / 86400)).padStart(2, '0');
+                hEl.textContent = String(Math.floor((totalSeconds % 86400) / 3600)).padStart(2, '0');
+                mEl.textContent = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+                sEl.textContent = String(totalSeconds % 60).padStart(2, '0');
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
